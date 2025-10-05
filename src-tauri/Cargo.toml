@@ -1,0 +1,35 @@
+[package]
+name = "ferrebox"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# Ver: https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# El sufijo _lib evita conflicto de nombre con el bin en Windows
+name = "ferrebox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Núcleo Tauri v2
+tauri = { version = "2", features = [] }
+
+# Plugin SQL v2 (SQLite)
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+
+# (Opcional) Abrir URLs/archivos desde la app
+tauri-plugin-opener = "2"
+
+# Hash de contraseñas
+argon2 = "0.5"
+password-hash = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }  # para OsRng
+
+# Serialización
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
